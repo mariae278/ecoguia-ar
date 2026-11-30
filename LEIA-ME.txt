@@ -48,3 +48,4 @@ navegador do celular."
 - O protótipo não envia dados nem armazena imagens.
 - O link do YouTube e a gravação do celular precisam ser feitos por você, pois
   dependem do seu aparelho e da sua conta.
+EcoGuia AR - Versão atualizada com a tecnologia MindAR para reconhecimento de imagens e exibição de objetos 3D.
