@@ -42,6 +42,7 @@
     renderer="logarithmicDepthBuffer: true;"
     arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;">
     <a-marker preset="hiro">
+  <a-entity scale="0.4 0.4 0.4">
       <!-- Base -->
       <a-box position="0 0.03 0" width="2.25" height="0.06" depth="1.05"
              color="#dce6df" material="roughness:0.85"></a-box>
@@ -92,7 +93,8 @@
       <!-- Ícone de reciclagem decorativo -->
       <a-torus position="0 1.28 0" radius="0.17" radius-tubular="0.035"
                color="#8bc34a" rotation="90 0 0"></a-torus>
-    </a-marker>
+      </a-entity>
+</a-marker>
     <a-entity camera></a-entity>
   </a-scene>
 </body>
