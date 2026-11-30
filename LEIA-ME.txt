@@ -1,0 +1,50 @@
+# EcoGuia AR - Protótipo de Realidade Aumentada
+
+## Sobre o projeto
+O EcoGuia AR é um protótipo de realidade aumentada para orientar a separação de resíduos.
+Ao apontar a câmera do celular para o marcador Hiro, aparece uma pequena estação 3D
+com três recipientes identificados: recicláveis, orgânicos e rejeitos.
+
+## Tecnologia
+- HTML e A-Frame para construir os elementos tridimensionais.
+- AR.js para reconhecer o marcador Hiro pela câmera.
+- Execução pelo navegador do celular, sem instalar um aplicativo.
+
+## Como testar no celular
+1. Extraia todos os arquivos do ZIP.
+2. Publique o arquivo `index.html` em um serviço de hospedagem HTTPS (por exemplo,
+   GitHub Pages ou Netlify). A câmera do navegador exige uma origem segura (HTTPS).
+3. Abra o endereço publicado no Chrome do celular e permita o acesso à câmera.
+4. Em outra tela ou em uma folha impressa, abra/mostre o marcador Hiro:
+   https://ar-js-org.github.io/AR.js/data/images/hiro.png
+5. Aponte a câmera para o marcador. A estação 3D deverá aparecer sobre ele.
+6. Mova o celular para observar o objeto de diferentes ângulos.
+
+## Como gravar o vídeo para a atividade
+- Comece dizendo seu nome e apresentando o projeto EcoGuia AR.
+- Mostre o marcador Hiro e explique que ele funciona como referência visual.
+- Abra o projeto no celular, permita a câmera e aponte para o marcador.
+- Mostre os três recipientes e explique a utilidade de cada um.
+- Finalize dizendo que a proposta ajuda a orientar a separação correta dos resíduos.
+- Grave sem música, conforme a orientação do professor.
+- Publique o vídeo no YouTube e entregue o link no AVA UNIVIRTUS.
+
+## Roteiro de fala sugerido
+"Olá! Este é o EcoGuia AR, um protótipo de realidade aumentada desenvolvido para
+auxiliar na identificação e separação de resíduos. Ao apontar a câmera do celular
+para o marcador Hiro, o sistema reconhece a imagem e apresenta uma estação de coleta
+seletiva em três dimensões. O recipiente azul representa os materiais recicláveis,
+como papel, plástico, vidro e metal. O recipiente marrom representa os resíduos
+orgânicos, como cascas e restos de alimentos. Já o recipiente cinza representa os
+rejeitos, como papel higiênico e fraldas. A utilidade do projeto é oferecer uma
+orientação visual simples e interativa, contribuindo para o descarte correto dos
+resíduos. Este é um protótipo demonstrativo de realidade aumentada executado no
+navegador do celular."
+
+## Observações importantes
+- O projeto precisa de internet para carregar as bibliotecas externas.
+- O marcador Hiro precisa estar visível para a câmera e bem iluminado.
+- A qualidade do reconhecimento depende da câmera, iluminação e estabilidade.
+- O protótipo não envia dados nem armazena imagens.
+- O link do YouTube e a gravação do celular precisam ser feitos por você, pois
+  dependem do seu aparelho e da sua conta.
