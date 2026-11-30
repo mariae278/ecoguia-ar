@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoGuia AR</title>
+
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#hud {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 15px;
+  background: rgba(12, 55, 40, 0.9);
+  color: white;
+  border-radius: 12px;
+  z-index: 1000;
+}
+
+#status {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+#info {
+  display: none;
+  position: fixed;
+  bottom: 15px;
+  left: 10px;
+  right: 10px;
+  padding: 15px;
+  background: rgba(12, 40, 30, 0.95);
+  color: white;
+  border-radius: 12px;
+  z-index: 1000;
+  font-size: 14px;
+}
+
+.azul {
+  color: #64b5f6;
+}
+
+.marrom {
+  color: #d7a585;
+}
+
+.cinza {
+  color: #cfd8dc;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hud">
+  <strong>♻ EcoGuia AR | Coleta Seletiva</strong>
+  <div id="status">
+    Aponte a câmera para a imagem de reconhecimento.
+  </div>
+</div>
+
+<div id="info">
+  <p class="azul">
+    <b>Recicláveis:</b> papel, plástico, vidro e metal.
+  </p>
+
+  <p class="marrom">
+    <b>Orgânicos:</b> cascas e restos de alimentos.
+  </p>
+
+  <p class="cinza">
+    <b>Rejeitos:</b> fraldas e papel higiênico.
+  </p>
+</div>
+
+<a-scene
+  mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.mind;"
+  color-space="sRGB"
+  renderer="colorManagement: true"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false">
+
+  <a-camera
+    position="0 0 0"
+    look-controls="enabled: false">
+  </a-camera>
+
+  <a-entity
+    id="target"
+    mindar-image-target="targetIndex: 0">
+
+    <!-- Base -->
+    <a-box
+      position="0 -0.23 0.12"
+      width="0.90"
+      height="0.04"
+      depth="0.30"
+      color="#dce6df">
+    </a-box>
+
+    <!-- Lixeira azul -->
+    <a-cylinder
+      position="-0.30 -0.04 0.12"
+      radius="0.12"
+      height="0.34"
+      color="#1976d2">
+    </a-cylinder>
+
+    <a-cylinder
+      position="-0.30 0.14 0.12"
+      radius="0.13"
+      height="0.04"
+      color="#0d47a1">
+    </a-cylinder>
+
+    <!-- Lixeira marrom -->
+    <a-cylinder
+      position="0 -0.04 0.12"
+      radius="0.12"
+      height="0.34"
+      color="#795548">
+    </a-cylinder>
+
+    <a-cylinder
+      position="0 0.14 0.12"
+      radius="0.13"
+      height="0.04"
+      color="#4e342e">
+    </a-cylinder>
+
+    <!-- Lixeira cinza -->
+    <a-cylinder
+      position="0.30 -0.04 0.12"
+      radius="0.12"
+      height="0.34"
+      color="#757575">
+    </a-cylinder>
+
+    <a-cylinder
+      position="0.30 0.14 0.12"
+      radius="0.13"
+      height="0.04"
+      color="#424242">
+    </a-cylinder>
+
+    <!-- Título -->
+    <a-plane
+      position="0 0.30 0.02"
+      width="0.90"
+      height="0.15"
+      color="#123b32">
+    </a-plane>
+
+    <a-text
+      value="COLETA SELETIVA"
+      position="0 0.30 0.03"
+      align="center"
+      width="1.4"
+      color="#ffffff">
+    </a-text>
+
+  </a-entity>
+</a-scene>
+
+<script>
+const target = document.getElementById("target");
+const status = document.getElementById("status");
+const info = document.getElementById("info");
+
+target.addEventListener("targetFound", () => {
+  status.textContent = "Imagem reconhecida! Guia 3D exibido.";
+  info.style.display = "block";
+});
+
+target.addEventListener("targetLost", () => {
+  status.textContent = "Aponte a câmera para a imagem.";
+  info.style.display = "none";
+});
+</script>
+
+</body>
+</html>
